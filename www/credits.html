@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="/js/script.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init({
+      endpoint: "/api/event"
+    })
+  </script>
   <script>
     (function() {
       var supportsCustomElements = 'customElements' in window;
@@ -216,6 +224,19 @@
           <div class="card-footer">
             <a href="https://pdf-lib.js.org" target="_blank" class="card-link" aria-label="Official Website for pdf-lib">Official Website ↗</a>
             <a href="https://github.com/Hopding/pdf-lib" target="_blank" class="card-link" aria-label="pdf-lib Source Code on GitHub">Source Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Plausible Analytics -->
+        <article class="credit-card">
+          <div class="card-header">
+            <h3 class="card-title">Plausible Analytics</h3>
+            <span class="card-badge">Software License: AGPL-3.0</span>
+          </div>
+          <p class="card-description">Lightweight, open-source, cookieless web analytics used via a self-hosted first-party reverse proxy to gather anonymized, aggregated usage insights without tracking individuals.</p>
+          <div class="card-footer">
+            <a href="https://plausible.io" target="_blank" class="card-link" aria-label="Official Website for Plausible Analytics">Official Website ↗</a>
+            <a href="https://github.com/plausible/analytics" target="_blank" class="card-link" aria-label="Plausible Analytics Source Code on GitHub">Source Code ↗</a>
           </div>
         </article>
 

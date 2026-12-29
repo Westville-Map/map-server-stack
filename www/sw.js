@@ -49,11 +49,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Allow live network & ETag revalidation for APIs, dynamic data files, and version info
+  // Allow live network & ETag revalidation for APIs, dynamic data files, analytics script, and version info
   if (
     event.request.method !== 'GET' ||
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/data/') ||
+    url.pathname === '/js/script.js' ||
     url.pathname === '/version.json'
   ) {
     return;

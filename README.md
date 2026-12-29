@@ -19,6 +19,7 @@ graph TD
     Caddy -->|Serves Static Files| Map[Frontend Map - MapLibre GL]
     Caddy -->|Serves Static Files| Portal[Frontend Portal - HTML/CSS]
     Caddy -->|Proxies /api/*| Backend[Node/Express API Backend]
+    Caddy -->|Proxies /js/script.js & /api/event| Plausible[Self-Hosted Plausible Analytics]
     
     GAS[Google Apps Script / External Editor] -->|POST Data + Token| Backend
     Backend -->|Validates & Writes| Files[(Flat GeoJSON Files)]
@@ -51,6 +52,7 @@ graph TD
 ### 4. Reverse Proxy & Server (`Caddyfile`)
 - [Caddy](https://caddyserver.com/) acts as an extremely efficient web server and reverse proxy.
 - Routes `/api/*` traffic directly to the backend container, while serving all map, static portal pages, and GeoJSON files securely from the local filesystem.
+- **First-Party Analytics Proxy**: Proxies `/js/script.js` and `/api/event` across both portal and map domains to a self-hosted [Plausible Analytics](https://plausible.io/) instance configured via environment variables (`PLAUSIBLE_UPSTREAM`, `PLAUSIBLE_SCRIPT_PATH`), keeping the upstream analytics host unexposed and forwarding Cloudflare `CF-Connecting-IP` headers for accurate anonymized visitor counts.
 - **Edge Perimeter Hardening**: Blocks compressed request uploads (`Content-Encoding: *`) destined for `/api/*` with HTTP 415 before traffic touches upstream application runtimes.
 - **Granular Caching & ETag Revalidation**: Implements fine-grained `Cache-Control` header policies. Dynamic datasets (`/data/*`), application scripts, and HTML pages use conditional ETag revalidation (`no-cache, must-revalidate`), delivering `304 Not Modified` responses with zero payload when unchanged and instant updates upon deployment or API save. Static media assets leverage longer edge TTLs with background revalidation.
 
@@ -116,6 +118,7 @@ graph TD
      openssl rand -base64 48
      ```
    - `TUNNEL_TOKEN`: Your Cloudflare Tunnel token. (If you are running strictly on a local development network without public exposure, you can comment out the `westvillemap_tunnel` service in `compose.yaml`).
+   - `PLAUSIBLE_UPSTREAM` & `PLAUSIBLE_SCRIPT_PATH`: Upstream Plausible Analytics server URL and personalized script path proxied by Caddy (defaults to `https://plausible.io` and `/js/pa-XXXXX.js` when unset).
 
 3. **Launch the Stack**:
    Start all services in detached (background) mode:
@@ -177,7 +180,7 @@ The stack uses a multi-layered caching model to eliminate stale cache issues acr
   * Served with `Cache-Control: public, max-age=604800, stale-while-revalidate=86400` for edge caching and fast icon loads.
 
 ### 2. Service Worker Policy (`www/sw.js`)
-* **Dynamic Data Bypass**: Requests to `/data/*`, `/version.json`, and `/api/*` bypass the Service Worker completely, ensuring data updates from Google Apps Script reflect on the very next page load.
+* **Dynamic Data Bypass**: Requests to `/data/*`, `/version.json`, `/js/script.js`, and `/api/*` bypass the Service Worker completely, ensuring data updates from Google Apps Script and proxied analytics requests always hit the network.
 * **Network-First Shell**: Core navigation and app scripts use a Network-First strategy with cache fallback, ensuring online users receive the latest deployed assets while preserving offline resilience.
 
 ### 3. Cloudflare Dashboard Settings
@@ -214,6 +217,7 @@ This mapping portal is powered by excellent open-source projects, infrastructure
 - **OpenStreetMap Contributors** (ODbL open geographic data)
 - **Parking Icon** (Public domain marker by Benjamin D. Esham)
 - **pdf-lib** (MIT client-side PDF document compiler)
+- **Plausible Analytics** (AGPL-3.0 open-source, cookieless self-hosted web analytics)
 - **Wiki Loves Earth** (CC BY-SA 4.0 park map marker by John Cummings)
 
 For a detailed breakdown of data licenses, external services, and attributions, please navigate to the `/credits.html` page of the live site.

@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="/js/script.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init({
+      endpoint: "/api/event"
+    })
+  </script>
   <script>
     (function() {
       var supportsCustomElements = 'customElements' in window;
@@ -56,8 +64,16 @@
         <p>This website is a passive, public informational resource. We do not collect, store, track, profile, or sell any personal data. Specifically:</p>
         <ul>
           <li>We do not set any commercial, tracking, or profiling cookies.</li>
-          <li>We do not integrate third-party web analytics scripts or trackers.</li>
+          <li>We do not integrate third-party advertising trackers or cross-site tracking scripts.</li>
           <li>We do not require user accounts, emails, or personal login information.</li>
+        </ul>
+
+        <h3>Privacy-First Usage Analytics</h3>
+        <p>To understand general site usage (such as which pages are most helpful to residents) and improve performance, we run a self-hosted instance of <strong>Plausible Analytics</strong> routed through our own first-party server proxy:</p>
+        <ul>
+          <li><strong>Cookieless &amp; Anonymous:</strong> No cookies, local storage identifiers, or persistent device fingerprints are used.</li>
+          <li><strong>Aggregated Metrics Only:</strong> Only high-level, anonymized counts are recorded (page URLs, referrer domains, general browser/device type, and country/region level). No individual visitors are tracked across sites or across days.</li>
+          <li><strong>First-Party Proxied:</strong> Analytics requests stay on our domain and are never shared with or sold to third-party advertising networks.</li>
         </ul>
 
         <h3>How Geolocation Works (Strictly On-Device)</h3>

@@ -13,6 +13,8 @@ services:
       - WEB_DOMAINS=${WEB_DOMAINS:-westville.app:80, www.westville.app:80}
       - MAP_DOMAINS=${MAP_DOMAINS:-map.westville.app:80}
       - CSP_FRAME_ANCESTORS=${CSP_FRAME_ANCESTORS:-https://map.westville.app https://www.westville.app https://westville.app}
+      - PLAUSIBLE_UPSTREAM=${PLAUSIBLE_UPSTREAM:-https://plausible.io}
+      - PLAUSIBLE_SCRIPT_PATH=${PLAUSIBLE_SCRIPT_PATH:-/js/pa-XXXXX.js}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - ./map:/var/www/map
