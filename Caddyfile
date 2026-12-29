@@ -7,6 +7,7 @@
         handle @hasCfIp {
             reverse_proxy {$PLAUSIBLE_UPSTREAM:https://plausible.io} {
                 header_up Host {http.reverse_proxy.upstream.hostport}
+                header_up X-Plausible-IP {http.request.header.CF-Connecting-IP}
                 header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
             }
         }
