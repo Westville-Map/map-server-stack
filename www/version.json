@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.29.1-test.6608dcf",
+  "version": "2026.12.29.1-test.0441980",
   "channel": "testing",
-  "buildDate": "2026-12-29 03:27:10 PM EST",
+  "buildDate": "2026-12-29 03:57:47 PM EST",
   "timezone": "America/New_York",
-  "gitCommit": "6608dcf"
+  "gitCommit": "0441980"
 }
